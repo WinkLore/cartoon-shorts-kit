@@ -1,0 +1,24 @@
+FORMAT      1080x1920 @ 30 fps · voice 65.47 s = 1965 f, composition 1965 f · keyframes at --scale=0.5 (540x960): yes → PASS
+WORDS       141 timed words, script 141 words, same words in the same order, times in order → PASS
+HOOK        f0 elevated 3/4 bird's-eye 37° down (25-60) · gap in frame yes, 50 px across (≥ 16) · rookie in frame yes, head 3° off the gap at f0 (≤ 20) · 1° off camera at f26 (≤ 25) · point strikes f32 (≤ 32) · S02 at f55 (≤ 75) · head in frame at f40 yes → PASS
+MOVING      18 animated set elements (≥ 15) → PASS
+GAP         15.24 cm at f0 · shrinks monotonically f980-1380 yes · March 9.4 cm (donut ~9), May 3.6 cm (hot dog ~3.5), June 0.8 cm (chip) · flush 0.0 cm at f1380 → PASS
+SHOT LENGTH 27 shots, average 2.43 s, longest S23 117 f (< 120) → PASS
+CAMERA      NaN: none → PASS
+CAMERA      CUTS: 27 jumps measured (55 109 146 206 280 318 358 446 498 587 694 761 821 922 980 1016 1062 1121 1231 1340 1404 1486 1559 1676 1726 1821 1869); declared 27 (55 109 146 206 280 318 358 446 498 587 694 761 821 922 980 1016 1062 1121 1231 1340 1404 1486 1559 1676 1726 1821 1869); limit 27 → PASS
+CAMERA      STILL: 0.0 % of frames < 0.5 px/f (limit 8 %); median 4.3 px/f, p90 22.6 → PASS
+CAMERA         longest still run: 0 f
+CAMERA      ROLL: max 3.0° (≤ 18) · fastest change 0.00°/f at f0 (≤ 2) → PASS
+CAMERA      FIELD: 54.0°-88.0° vertical (limit 112) → PASS
+CAMERA      PACE (median px/f per shot): f0-55: 2.8 · f55-109: 0.7 · f109-146: 6.1 · f146-206: 4.6 · f206-280: 1.2 · f280-318: 20.1 · f318-358: 1.3 · f358-446: 2.0 · f446-498: 3.4 · f498-587: 32.8 · f587-694: 5.5 · f694-761: 33.3 · f761-821: 2.4 · f821-922: 9.1 · f922-980: 6.3 · f980-1016: 3.6 · f1016-1062: 3.9 · f1062-1121: 4.6 · f1121-1231: 2.3 · f1231-1340: 1.8 · f1340-1404: 4.1 · f1404-1486: 6.2 · f1486-1559: 6.1 · f1559-1676: 6.6 · f1676-1726: 8.0 · f1726-1821: 2.3 · f1821-1869: 2.2 · f1869-1964: 10.2
+ANCHORS     30/30 storyboard beats land inside their shot → PASS
+GESTURE     29/29 gestures have 3 beats → PASS
+FACE LIGHT  faceLight() drives the face shade in Bridge.tsx yes · 73/73 frames where a head turns ≥ 3.4° relative to the camera move the face's light → PASS
+FEET        deepest sink 0.0 mm (flawless right ankle f1251) (≤ 5 mm) · a foot on the floor in every standing frame → PASS
+TOUCH       TOUCH rookie slaps the first plate (f500-509): widest gap 1.0 cm at f500 (≤ 1.0 cm) · deepest bite 0.0 mm at f500 (≤ 3.0 mm) → PASS
+TOUCH       TOUCH foreman pats the joint f1184 (f1189-1193): widest gap 0.0 cm at f1193 (≤ 1.0 cm) · deepest bite 1.2 mm at f1189 (≤ 3.0 mm) → PASS
+TOUCH       TOUCH foreman pats the joint f1200 (f1205-1209): widest gap 0.0 cm at f1209 (≤ 1.0 cm) · deepest bite 1.2 mm at f1205 (≤ 3.0 mm) → PASS
+TOUCH       TOUCH foreman pats the joint f1216 (f1221-1225): widest gap 0.0 cm at f1225 (≤ 1.0 cm) · deepest bite 1.2 mm at f1221 (≤ 3.0 mm) → PASS
+ALIVE       longest run of a head moving < 1 mm/f: 0 f (≤ 12) → PASS
+
+RESULT: PASS

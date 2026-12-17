@@ -33,10 +33,10 @@ Measure **one frame of every place** and the lead's face in one of them; one lin
 | Setting | Value |
 |---|---|
 | Vertical field of view | base **87.7°**; fisheye 100-113°; tight 74°; never < 70°. three.js `PerspectiveCamera.fov` is already vertical |
-| Depth of field | none |
+| Depth of field | off by default; on chosen beats by `RULES.md` §3 (thin lens, cInf 0-16 px) |
 | Motion blur | none |
 | Grain | none |
-| Camera height | 0.6-0.75 × the character's height |
+| Camera height | 0.6-0.75 × the character's height (house target 0.79 ×, `RULES.md` §4) |
 
 ## 4. Light per place
 **Every light comes from something visible** (sun, window, lamp, bonfire, screen, sign). Fixed exposure per place.

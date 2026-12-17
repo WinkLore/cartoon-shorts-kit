@@ -4,3 +4,7 @@ public/tex/
 public/sky/
 __pycache__/
 *.pyc
+logs/
+# rendered videos and prepared voice files stay out of git (main stays lightweight)
+shorts/*/final/*.mp4
+shorts/*/audio/*.wav

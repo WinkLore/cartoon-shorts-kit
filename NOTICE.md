@@ -33,6 +33,16 @@ The script downloads them from Poly Haven's own file server, `https://dl.polyhav
 - Python tools use **numpy** and **scipy** (BSD), **Pillow** (MIT-CMU), optionally **soundfile** (BSD) and **faster-whisper** (MIT),
   and the **ffmpeg** command line (LGPL/GPL, installed by you).
 
+## Style rules taken from Claude Animated Shorts (text only)
+- `docs/STYLE_BIBLE.md` is copied unchanged from `references/STYLE_BIBLE.md` of Mr omi's `claude-animated-shorts`
+  (commit `e3b817b`, MIT, licence in `LICENSE-mr-omi`). It is a written study with numbers; the folders it names
+  (`vids/`, `tx/`, `measure/`) are his private study material and are **not** in this repository.
+- `RULES.md` §1, §3 and §4 restate measured rules and settings from that repository's `SKILL.md`,
+  `references/reports/depth.md` and `templates/bridge/` (`lensblur.ts`, `story.ts`, `Bridge.tsx`). No frames or
+  reference images were copied.
+- `shorts/bridge/lensblur.tsx` follows the gather method of his `templates/bridge/lensblur.ts` (MIT), rewritten for this kit
+  without the `postprocessing` package and with the card-depth handling for kit characters.
+
 ## Downloaded automatically by the software above (not included)
 - **Chrome Headless Shell**: on the first render Remotion downloads it once (about 125 MB on Windows) from Google's official
   Chrome for Testing server (`storage.googleapis.com/chrome-for-testing-public`) into `node_modules/.remotion/`.

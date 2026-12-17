@@ -1,6 +1,6 @@
 ---
 name: cartoon-shorts-kit
-description: Make vertical 55-70 s story shorts (1080x1920, 30 fps) of flat 2D "card" characters inside a detailed painted 3D world, with narration, word-by-word subtitles, very quiet music and sound effects on the frame, rendered with three.js inside Remotion. Use it when the user asks for a cartoon short or vertical video with 2D characters in a 3D world, a history or science fable told as a short, an idea or a script for one, or says "use the cartoon shorts kit".
+description: Make vertical 55-70 s story shorts (1080x1920, 30 fps) of flat 2D "card" characters inside a detailed painted 3D world, with narration, clean no-subtitle delivery (subtitles only on request), very quiet music and sound effects on the frame, rendered with three.js inside Remotion. Use it when the user asks for a cartoon short or vertical video with 2D characters in a 3D world, a history or science fable told as a short, an idea or a script for one, or says "use the cartoon shorts kit".
 ---
 
 # Cartoon shorts: 2D card characters in a painted 3D world
@@ -12,6 +12,9 @@ the world is built in code with three.js and turned into video by Remotion, fram
 **Be honest with the user.** This is not a magic button. The first short made with this kit will look like the example scene,
 not like a channel's thirtieth video. The checkers only WARN: they measure and say PASS or FAIL, they never fix anything.
 If something fails, show the failing line and the number; never invent a fix you have not tested.
+
+**Read `RULES.md` (repo root) before step 1.** It holds the house rules every short inherits (clean no-subtitle delivery,
+ink, lens blur, camera framing and movement) and wins over the references where they disagree.
 
 ## Working rules (they save usage and rounds)
 1. Read only the reference for the step you are in. Never read the whole kit or the same file twice.
@@ -44,6 +47,8 @@ Between stops, decide with the references and keep going.
 ## What is in the folder
 | Path | What for |
 |---|---|
+| `RULES.md` | house rules every short inherits: clean delivery, ink, lens blur, framing, camera moves |
+| `docs/STYLE_BIBLE.md` | the measured reference style bible (format, script formula, picture, camera, effects) |
 | `references/script.md` | idea recipe, script formula, the G checklist |
 | `references/production_sheet.md` | one row per sentence: action, face, camera, transition |
 | `references/look_and_light.md` | measured look targets, light per place, ink, set detail |
@@ -122,15 +127,15 @@ Between stops, decide with the references and keep going.
 - `npx remotion render <entry> <Composition> out/<name>_en.mp4 --crf=16 --gl=angle --concurrency=2 --timeout=120000 > logs/render.log 2>&1`
   (`--gl=angle` renders on the graphics card; without it the browser draws in software and a 3D scene can time out. On a
   computer without a graphics card use `--gl=swangle` and `--concurrency=1`.) Rendering in batches: start each batch 5 frames early and drop them (the first frames of each browser tab may come out with a different light).
-- Keep one render without subtitles: another language is a new subtitle track over the same frames, never a new render.
+- The delivered render is the one without subtitles (`RULES.md` §1): another language is a new subtitle track over the same frames, never a new render.
 - Sound: cue times come from the animation code (frame / 30), never typed by hand. `audio/sound.py` mixes the voice untouched, effects on their frames, music about 20 LU under the voice. Effects come from the user's own CC0 library (`audio/sfxlib.py`); no effect that sounds like a voice.
 - One review pass: a contact sheet of the whole video, `flaw_scan.py`, the loop strip (last 12 frames + first 6), the loudness. Fix what is serious, once.
 - **Stop 4:** hand over the files with a three-line summary: what passes and what does not, with numbers. Never publish or upload anything.
 
 ## Rules that are never broken
 - Characters are 2D cards: the face always to camera, the body turns only around the vertical axis. Never a 3D volume puppet.
-- Everything sharp (blur only towards the edges, and only sometimes). Varied colour, no sepia cast; no purple or dirty-pink cast on walls and skies.
-- Word-by-word subtitles always on. No on-screen text except signs that belong to the world. No call to action.
+- Sharp by default; lens blur only on chosen beats, by the numbers in `RULES.md` §3. Varied colour, no sepia cast; no purple or dirty-pink cast on walls and skies.
+- No burned-in subtitles in the final video unless the user asks (`RULES.md` §1). No on-screen text except signs that belong to the world. No call to action.
 - Music very low; no sound effect that sounds like a voice.
 - What the user approved is not touched again. At most two rounds per piece, and only for serious faults.
 - Study a style by measuring it; never copy another channel's scripts, characters, shots, frames, voices or sounds.

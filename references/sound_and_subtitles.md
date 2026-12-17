@@ -41,7 +41,7 @@ Purpose: the numbers for the voice, the word clock, the mix, the word-by-word su
   ```
 - If only the sound changes, mux again with ffmpeg: **never render again**.
 
-## 5. Subtitles (always on, from f0)
+## 5. Subtitles (only when the user asks; the default delivery has none, `RULES.md` §1)
 - Drawn from `words_<lang>.json`: one white word with a black outline, centred at y = 1344 (70 % of the height), a hard change on every word, no colour, no animation.
 - Target: a single word on ≥ 60 % of the cards (2-3 for set phrases), ≤ 18 characters, 2.75-3.1 cards/s; lower case with a capital at the start of a sentence.
 - Font: Montserrat ExtraBold (OFL licence, Google Fonts). If it is missing the render falls back to a system font: tell the user.
