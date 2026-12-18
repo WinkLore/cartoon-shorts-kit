@@ -219,9 +219,13 @@ function cigarGeo(face: Face, dx: number, dy: number, comp: number) {
 /** Tip of the cigar (D, on the face canvas: x to the right of the image, y down): the smoke comes out of here. */
 export function cigarTip(face: Face, dx: number, dy: number, comp: number): [number, number] { const q = cigarGeo(face, dx, dy, comp); return [q.bx + Math.cos(q.ang) * q.L, q.by + Math.sin(q.ang) * q.L]; }
 
+/** Face canvas resolution (px per side). Opt-in knob, default 512 (older shorts render unchanged); a short sets PAINT_RES.face = 2048 before
+ *  its first frame for razor-sharp faces and ink in motion (RULES.md §4 crispness). The drawing is in D units, so only sharpness changes. */
+export const PAINT_RES = { face: 512 };
+
 /** The face: few ink features, thin and clean (sheet §6). The canvas covers 1.05 D; dx, dy = eye slide in D; comp = compression when turning. */
 export function drawFace(face: Face, dx: number, dy: number, comp: number, skin: string, mark?: Mark): HTMLCanvasElement {
-  const N = 512, c = canvas2d(N, N), x = c.getContext("2d")!;
+  const N = PAINT_RES.face, c = canvas2d(N, N), x = c.getContext("2d")!;
   const k = N / 1.05; // px per D
   x.translate(N / 2, N / 2); x.scale(k, k);
   x.save(); x.beginPath(); x.ellipse(0, 0, 0.488, 0.488 * 0.93, 0, 0, Math.PI * 2); x.clip();

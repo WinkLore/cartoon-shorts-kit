@@ -11,7 +11,8 @@ measured look rules of Mr omi's *Claude Animated Shorts* (MIT, see `NOTICE.md`):
 and its `templates/bridge/` (`lensblur.ts`, `story.ts`, `Bridge.tsx`). Only rules and numbers were taken: no frames,
 images or video from any channel are in this repository.
 
-Nothing here changes `kit/`, `checkers/` (`flaw_scan.py` included) or `shorts/bridge/inkpass.tsx`. Every pixel size below
+Nothing here changes `kit/` (except the opt-in `PAINT_RES` knob of §5, whose default keeps older shorts as they were),
+`checkers/` (`flaw_scan.py` included) or `shorts/bridge/inkpass.tsx`. Every pixel size below
 is given at 1080x1920 and scales with output height / 1920, so 540x960 tests and 1440x2560 exports look the same.
 
 ---
@@ -126,3 +127,32 @@ Sharp is the default. Depth of field is a deliberate choice on chosen beats, nev
     decaying to 0 over 7 f as `(1 − n/7)^1.5`, starting on the first frame at or after the hit.
 27. **The kit's checks still rule:** `npm run check` (cuts, still frames, roll, field, pace, contacts) must say PASS after
     any camera change; the creep of rule 24 is what keeps the still-time line green.
+
+## 5. Character cards and crispness (from the Pudding Guy short; every new short applies them by default)
+28. **Rigid head on the neck pivot.** A head is one rigid circular disc: it moves only by `head.turn` and `head.tilt` (the
+    kit's tilt is a roll of the head axis about the chin, i.e. the neck pivot). **Never set `head.dx` / `head.dy`**: they slide
+    the head off the neck and out of its hair cap / shadow. Life on the head ("micro-motion") is a small roll, ±0.02-0.03 rad.
+    While the camera swings round a card, the head turns to keep within **0.5 rad of the lens** (the 2.5D face layer squashes
+    its features `1 − 0.5·sin(off)`, so ≤ 0.5 rad keeps that ≥ 0.76 and steady); a deliberate back-to-camera look is left
+    alone. Reference: `shorts/pudding/acting.ts` `cardPose`.
+29. **High-angle tilt.** Above **20° of camera elevation** (seen from the head) the whole card leans back towards the lens about
+    the floor between its feet, `0.5·(e − 20°)` up to **20°**; the card is built for the camera brought into its own tilted frame,
+    so the face, ring and skin still face the real lens, and the flat contact shadows stay on the floor. A high or top-down
+    camera never sees a flattened head, and props held in a hand follow the tilted joints. Keep the camera ≤ 62° down (the face
+    layer's basis breaks at 90°). Reference: `shorts/pudding/acting.ts` `tiltOf`, `shorts/pudding/Pudding.tsx`.
+30. **Crispness (zero-timeout settings):**
+    - render supersampling **`dpr = 1.5`** on the `ThreeCanvas` (1620x2880 drawn, 1080x1920 out), `antialias: true`; the ink
+      width and the lens CoC already scale with the drawing buffer (`P.v.y / 1920`), so nothing else changes;
+    - **`ACESFilmicToneMapping`**, exposure ~0.9, with a luma-preserving saturation gain (~1.35) at the end of three's ACES chunk
+      so sunny toon colours keep the approved saturation (measure mean HSV saturation against the last approved render);
+    - sun shadow **2048x2048 `PCFSoftShadowMap`** (set after `mountLight`, before the first compile);
+    - character face canvas **2048x2048**: `PAINT_RES.face = 2048` (`kit/character/paint.ts`) before the first frame;
+    - procedural maps that fill the frame (globes, signs, posters) at **≥ 2048 px** on their long side, computed per pixel with
+      analytic antialiasing (coverage across one texel), no canvas blur, mipmapped with 16x anisotropy.
+    Before a full render, time a few lens-blur frames at full size (they dominate the render time on `--gl=swangle`).
+31. **Hair stays inside the head circle.** The face layer, skin ball and ink ring face the lens, but the kit's hair cap is 3D and
+    follows the head axis, so from a high camera its crown slid down over the face and the skin ball poked through it. On every
+    built card: (a) the head group pitches back about the head centre so the lens never sees it more than **15° above its
+    equator** (no change below that); (b) the cap, its ink hull and its hairline ink are **clipped to a cone from the camera through
+    the head's ink ring** (32 clipping planes, 0.016 D inside the ring's outer edge; `gl.localClippingEnabled = true`). Ponytails,
+    loose hairs and crown tufts keep their silhouettes. Reference: `shorts/pudding/Pudding.tsx` `maskHead`.

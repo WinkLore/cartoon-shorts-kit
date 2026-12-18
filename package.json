@@ -14,7 +14,8 @@
     "render": "remotion render examples/pirate_ship/index.ts PirateShip out/pirate_ship.mp4 --gl=angle --concurrency=2 --timeout=120000",
     "check": "esbuild examples/pirate_ship/checks.ts --bundle --platform=node --outfile=out/checks.cjs --log-level=error && node out/checks.cjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "check:bridge": "esbuild shorts/bridge/checks.ts --bundle --platform=node --outfile=out/checks_bridge.cjs --log-level=error && node out/checks_bridge.cjs"
+    "check:bridge": "esbuild shorts/bridge/checks.ts --bundle --platform=node --outfile=out/checks_bridge.cjs --log-level=error && node out/checks_bridge.cjs",
+    "check:pudding": "esbuild shorts/pudding/checks.ts --bundle --platform=node --outfile=out/checks_pudding.cjs --log-level=error && node out/checks_pudding.cjs"
   },
   "dependencies": {
     "@react-three/fiber": "8.17.10",
