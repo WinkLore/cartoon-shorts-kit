@@ -6,28 +6,28 @@ import type { Face } from "../../kit/character/skeleton";
 
 const SKIN = "#FFF3E3", SHIRT = "#F8EEDF";   // skin warmed by the afternoon light (the site light tints the whole character)
 const BASE = { stripeA: "#E54826", stripeB: "#F9F0E7", bandana: "#E13525", dots: "#FBEDE6", skin: SKIN, skinShade: [0.82, 0.78, 0.94] as [number, number, number] };
-const RED = "#E3352B", BLUE = "#2F62C9", NAVY = "#27409A", GOLD = "#F2B92E";
+const BLUE = "#2F62C9", MAROON = "#8E2A2E", GOLD = "#F2B92E";
 
 export interface CastMember { id: string; style: Style3; face: Face }
 
-/** the CAPTAIN: navy coat open over a light shirt, gold buttons, red sash, tricorn with a gold trim and a big mustache */
+/** the CAPTAIN: maroon coat open over a light shirt, gold buttons, dark sash, black tricorn with a gold trim and a big mustache */
 export const CAPTAIN: CastMember = {
   id: "captain",
   style: {
     ...BASE, width: 1.14,
-    clothes: [{ t: "plain", color: NAVY }, { t: "open", s0: 0.46, s1: 1.28, a0: 0.1, a1: 0.3, inner: SHIRT }, { t: "buttons", ang: 0.5, s0: 0.62, s1: 0.94, n: 3, r: 0.04, color: GOLD },
-      { t: "buttons", ang: -0.5, s0: 0.62, s1: 0.94, n: 3, r: 0.04, color: GOLD }, { t: "band", s0: 0.28, s1: 0.46, color: RED }],
-    hat: { t: "tricorn", color: "#22306B", trim: GOLD },
+    clothes: [{ t: "plain", color: MAROON }, { t: "open", s0: 0.46, s1: 1.28, a0: 0.1, a1: 0.3, inner: SHIRT }, { t: "buttons", ang: 0.5, s0: 0.62, s1: 0.94, n: 3, r: 0.04, color: GOLD },
+      { t: "buttons", ang: -0.5, s0: 0.62, s1: 0.94, n: 3, r: 0.04, color: GOLD }, { t: "band", s0: 0.28, s1: 0.46, color: "#2A1A16" }],
+    hat: { t: "tricorn", color: "#231A17", trim: GOLD },
     hair: { color: "#3B2A26", theta: 0.75 },   // from the front it stays inside the tricorn; from behind it covers the head down to the nape
     mark: { t: "mustache" },
   },
   face: { eyes: "moon", lid: 0.42, mouth: "teeth", mouthTilt: -0.12, mouthScale: 1.05, brows: { ang: -0.14, height: 0 }, eyesY: 0.035 },
 };
 
-/** the DECKHAND: the kit's standard striped shirt in blue, a yellow polka-dot bandana, round eyes and a smile */
+/** the DECKHAND: the kit's standard striped shirt in blue, a blue polka-dot bandana, round eyes and a smile */
 export const DECKHAND: CastMember = {
   id: "deckhand",
-  style: { ...BASE, stripeA: BLUE, stripeB: "#F7F0E8", bandana: "#F5B72A", dots: "#FFF6E2" },
+  style: { ...BASE, stripeA: BLUE, stripeB: "#F7F0E8", bandana: BLUE, dots: "#F7F0E8" },
   face: { eyes: "O", mouth: "smile", eyesY: 0.02 },
 };
 
