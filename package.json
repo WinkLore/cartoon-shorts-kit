@@ -7,6 +7,7 @@
   "type": "module",
   "scripts": {
     "fetch-assets": "node scripts/fetch_assets.mjs",
+    "fetch-model": "esbuild kit/fetch_model.ts --bundle --platform=node --format=esm --outfile=out/fetch_model.mjs --log-level=error && NODE_USE_ENV_PROXY=1 node --disable-warning=ExperimentalWarning --no-warnings out/fetch_model.mjs",
     "studio": "remotion studio examples/pirate_ship/index.ts",
     "still": "remotion still examples/pirate_ship/index.ts PirateShip out/test.png --frame=120 --scale=0.5 --gl=angle --timeout=120000",
     "render:test": "remotion render examples/pirate_ship/index.ts PirateShip out/test.mp4 --scale=0.5 --gl=angle --concurrency=2 --timeout=120000",

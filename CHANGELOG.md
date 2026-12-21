@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- **Real .glb props (rule 44).** `kit/fetch_model.ts` (`npm run fetch-model -- search|get|verify`) searches CC0 sources (Poly Pizza API with `POLY_PIZZA_API_KEY`; CC0 GitHub packs without a key), downloads a low-poly `.glb` into `assets/models/` and validates the glTF binary. `kit/glb-prop.tsx` (`<GlbProp>` / `loadGlbProp`) loads it, normalises scale and ground contact, enables shadows and applies the ink outline and golden rim. `public/models` links to `assets/models` so Remotion can serve the files.
+
 ## 1.1 (2026-12-13)
 Fixes reported by a viewer of the demo video. Thank you.
 

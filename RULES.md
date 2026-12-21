@@ -209,4 +209,4 @@ These add to §1-5 and never loosen them: face canvas 2048 px (rule 30), neck-pi
 43. **Look QA before a full render.** Still frames of one day and one golden-hour shot, checked for: bright side vs shaded side on every
     character, cast and contact shadows, a warm violet (not grey) shadow colour, rim visible but thin, no clipped or crushed pixels
     (p2 ≥ 0.03, p98 ≤ 0.98), no z-fighting, no text in the textures. Fix, then render.
-
+44. **Real models for complex props.** Never construct vehicles, airplanes, animals, trees, or complex props out of primitive BoxGeometry/CylinderGeometry blocks. Always fetch real .glb 3D models via `kit/fetch_model.ts` and render them with `kit/glb-prop.tsx`. (`npm run fetch-model -- get "<keywords>" --name <name>` writes a verified CC0 file to `assets/models/<name>.glb`; `<GlbProp name="<name>" height={…} />` normalises scale and ground contact, casts and receives shadows, and adds the ink outline and golden rim. Simple geometric props (a crate, a plank, a pillar) may still be built in code, per rule 37.)
