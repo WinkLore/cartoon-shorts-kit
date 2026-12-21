@@ -61,3 +61,10 @@ Poly Haven HDRI above (CC0).
 ## What is NOT in the kit
 - No voices, no sound effects and no music: bring your own (your voice or a voice tool you have the rights to use; a CC0 sound library).
 - No frames, images or audio from any other channel. Characters, stories and designs in the example are invented.
+
+## Reference kits studied for the look rules (2026-12-21)
+`RULES.md` §6 and `docs/STYLE_BIBLE.md` §B draw rules and numbers from two MIT-licensed public repositories; copies of the relevant
+reports and source files, with their licences, are in `docs/references/` (no media):
+- **mromidev/claude-animated-shorts** (Copyright (c) 2026 Mr omi): lighting, grade and character-shading reports, `templates/bridge/`.
+- **12valor/3d-stickman-animation-engine** (Copyright (c) 2026 thuann-vn, with mromidev's original workflow): production standards,
+  `litCharacters` shading, lighting and camera helpers.

@@ -156,3 +156,57 @@ Sharp is the default. Depth of field is a deliberate choice on chosen beats, nev
     equator** (no change below that); (b) the cap, its ink hull and its hairline ink are **clipped to a cone from the camera through
     the head's ink ring** (32 clipping planes, 0.016 D inside the ring's outer edge; `gl.localClippingEnabled = true`). Ponytails,
     loose hairs and crown tufts keep their silhouettes. Reference: `shorts/pudding/Pudding.tsx` `maskHead`.
+
+## 6. Lighting, grade, shading and props (from the two reference kits, merged with the PlotBolt standards)
+Sources and numbers: `docs/references/SHADER_AND_LOOK_PATTERNS.md`; look description: `docs/STYLE_BIBLE.md` §B. Values marked
+*ours* are PlotBolt starting points, tune them on a render; the others are measured or taken from the reference code.
+These add to §1-5 and never loosen them: face canvas 2048 px (rule 30), neck-pivot head (rule 28), `ACESFilmicToneMapping` and the
+2048 px `PCFSoftShadowMap` (rule 30) and the clean-delivery rules of §1 all still hold.
+
+32. **Two-tone world light.** Shade = `albedo × mix(shadeCol, litCol, sunTerm)`, `sunTerm = shadow-map visibility × smoothstep(0, 0.2, N·L)`.
+    Day preset: sun az 75° / el 48° from the shot camera (frozen per shot), lit `[1.58,1.50,1.33]`, shade `[0.30,0.29,0.36]`,
+    lift `[0.05,0.06,0.11]`. Shadows stay warm violet-blue at shade/lit Y ≈ 0.50, never grey. Shadow map bias −0.001, normalBias 0.04,
+    radius 2.5, soften with `shadow.intensity ≈ 0.6-0.7`.
+33. **Bright sunny scenes.** Default is the day preset with the sky stops `#b8d0ec → #3373cc`, fog `#b8d0ec` at 25-300 m. Golden hour
+    (sun az ≈ 6°, el ≈ 7°, violet shade) only when the story beat asks, and it returns to day. Night is not a default look.
+34. **Golden rim light on every character**, including in sunny scenes: warm gold `≈ [0.95,0.52,0.16]`, ~2 px (at 1080 wide) on the
+    sun-facing edge of skin and torso only, strength ×0.5 by day and ×1 at golden hour (*ours*). Never on hats, rifles, hair tips or thin
+    parts, and it never lifts the face above its measured brightness (V ≈ 0.97). A cool sky rim is not used.
+35. **litCharacters.** Character cards are lit, not pasted on: no emissive; head shaded as a sphere (round normal mix 0.90), body and
+    limbs as a cylinder (mix 0.86), features a flat normal (mix 0.70) and no shadow casting; cards cast alpha-tested silhouette shadows
+    (not the quad). Scene tint 55 %, bright floor 0.86 inside cast shadows, side gradient toward the sun (head ≤ 14 %, torso 10-25 %),
+    lavender far side. Faces keep a white base; the light is tinted, not the albedo.
+36. **Materials: roughness and metalness, always set.** Standard PBR everywhere in 3D props and sets (*ours*): skin / cloth / wood / stone
+    roughness 0.75-0.90, metalness 0; painted plastic or toy 0.45-0.60 / 0; brushed steel 0.35-0.50 / 0.9; polished gold or brass
+    0.20-0.30 / 1.0; glass 0.05-0.10 / 0 with `transmission`. Character cards use roughness 0.82-0.90, metalness 0. `envMapIntensity` ≈
+    0.3-0.4 on characters, ≈ 0.6 on the set. No material may rely on defaults (three's default is roughness 1, metalness 0).
+37. **`ExtrudeGeometry` props.** Hand-built props are extruded 2D profiles, not stacked boxes: `bevelEnabled`, `bevelSegments ≥ 3`,
+    `bevelSize` and `bevelThickness` ≈ 3-6 % of the prop depth, `curveSegments ≥ 16` (*ours*), `depth` set so the prop reads from the
+    side, smooth normals after `mergeVertices` / `computeVertexNormals`. Paper-thin or unbevelled edges are a defect (they catch no
+    highlight and vanish against the ink pass). Props sit ≥ 2 cm off any surface (rule 10).
+38. **Colour grade.** After the tone map (render → ink → lens blur → bloom → ACES → grade). Day: curve knots `[0,.1,.28,.60,.835,.945,1]`,
+    saturation `[1.0,1.05,1.0]`, vignette ≤ 0.12 from r 0.45. Golden: `[0,.09,.245,.54,.80,.93,1]`, saturation `[1.0,1.12,1.15]`,
+    vignette ≤ 0.20. Shadow tint slightly violet, highlights slightly warm, darks keep colour (chroma ≈ 12, not grey). Keep a strength dial
+    and re-fit the grade after any lighting change (a grade fitted to flat stills over-brightens a relit scene). Mean HSV saturation
+    stays within ±5 % of the last approved render (rule 30).
+39. **Camera additions.** Moves available beyond rule 23: dolly-push/pull, crash zoom (fov −16), snap zoom (−9), whip-pan (roll 0.05),
+    orbit, crane, parallax, recoil, plus the framings over-the-shoulder, point-of-view, macro, reaction and **cross-section**. A vertical
+    two-shot is framed with fill 0.82 (`distance = max(w / (2·tan(fov/2)·aspect), h / (2·tan(fov/2))) / fill`); the dolly is clamped to
+    the first obstruction minus 0.12 m. Open on a legible frame 0 already in motion and change something visible every 1-3 s. The
+    smootherstep glides, creeping holds and `npm run check` of §4 still rule.
+40. **Hair mask: 20 % forehead.** On top of rule 31's clip cone, the hair cap's front edge (its hairline) covers the top 20 % of the
+    forehead (forehead height measured from brow line to hairline) and never more: the mask is part of the cap clip, so it holds for every
+    camera angle, and it must not move when the head turns or tilts about the neck pivot (rule 28).
+41. **No baked-in text, anywhere.** Extends §1 rule 2 to textures and props: no caption, label, price, number or letter is painted into a
+    texture, face canvas, HDRI or sprite sheet. Text that belongs to the world (a sign, a book spine) is a separate object made from
+    geometry (`ExtrudeGeometry` letters) or an overlay texture the brief asked for, so it can be removed or replaced. `checkers/flaw_scan.py`
+    plus a look at the no-caption render must find no stray glyphs.
+42. **X-ray / blueprint beats** (explanation shots only, recipe in `docs/references/SHADER_AND_LOOK_PATTERNS.md` §6; the reference kits
+    have none, so this is *ours*): blueprint = `#0b3a6e` ground, anti-aliased 1 m grid, `#cfe8ff` unlit props with depth-ink edges;
+    X-ray = translucent shell (opacity ≈ 0.18, `depthWrite` off) with a fresnel `pow(1 − N·V, 2.5)` glow, inner parts drawn through it;
+    cross-section = a clip plane with a flat cap colour. Enter and leave by cut or a 6-8 f dissolve, never mid-shot; glow only on
+    emissive parts (rule 19); labels are world objects (rule 41).
+43. **Look QA before a full render.** Still frames of one day and one golden-hour shot, checked for: bright side vs shaded side on every
+    character, cast and contact shadows, a warm violet (not grey) shadow colour, rim visible but thin, no clipped or crushed pixels
+    (p2 ≥ 0.03, p98 ≤ 0.98), no z-fighting, no text in the textures. Fix, then render.
+

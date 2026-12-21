@@ -49,6 +49,7 @@ Between stops, decide with the references and keep going.
 |---|---|
 | `RULES.md` | house rules every short inherits: clean delivery, ink, lens blur, framing, camera moves |
 | `docs/STYLE_BIBLE.md` | the measured reference style bible (format, script formula, picture, camera, effects) |
+| `docs/references/` | reference-kit pack: `SHADER_AND_LOOK_PATTERNS.md` (lighting, grade, litCharacters, X-ray/blueprint) plus copied reports and code; rules in `RULES.md` §6 |
 | `references/script.md` | idea recipe, script formula, the G checklist |
 | `references/production_sheet.md` | one row per sentence: action, face, camera, transition |
 | `references/look_and_light.md` | measured look targets, light per place, ink, set detail |
