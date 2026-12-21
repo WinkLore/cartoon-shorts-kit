@@ -12,6 +12,7 @@
     "render:test": "remotion render examples/pirate_ship/index.ts PirateShip out/test.mp4 --scale=0.5 --gl=angle --concurrency=2 --timeout=120000",
     "render:clean": "remotion render examples/pirate_ship/index.ts PirateShipNoCaptions out/clean.mp4 --scale=0.5 --gl=angle --concurrency=2 --timeout=120000",
     "render": "remotion render examples/pirate_ship/index.ts PirateShip out/pirate_ship.mp4 --gl=angle --concurrency=2 --timeout=120000",
+    "render:plan": "esbuild kit/render.ts --bundle --platform=node --format=cjs --outfile=out/render.cjs --log-level=error && node out/render.cjs",
     "check": "esbuild examples/pirate_ship/checks.ts --bundle --platform=node --outfile=out/checks.cjs --log-level=error && node out/checks.cjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "check:bridge": "esbuild shorts/bridge/checks.ts --bundle --platform=node --outfile=out/checks_bridge.cjs --log-level=error && node out/checks_bridge.cjs",
