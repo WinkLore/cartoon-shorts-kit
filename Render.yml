@@ -1,0 +1,25 @@
+name: Render video
+on:
+  workflow_dispatch:
+    inputs:
+      scale:
+        description: "0.5 = quick test, 1 = full 1080p"
+        default: "0.5"
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run fetch-assets
+      - name: Make it widescreen (16:9)
+        run: sed -i 's/WIDTH = 1080, HEIGHT = 1920/WIDTH = 1920, HEIGHT = 1080/' examples/pirate_ship/layout.ts
+      - name: Render
+        run: npx remotion render examples/pirate_ship/index.ts PirateShip out/video.mp4 --gl=swangle --scale=${{ inputs.scale }} --concurrency=2 --timeout=120000
+      - uses: actions/upload-artifact@v7
+        with:
+          name: video
+          path: out/video.mp4
