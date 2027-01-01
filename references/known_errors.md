@@ -11,6 +11,7 @@ Purpose: every row came from a real failure; read it when setting up a project a
 | Disk full | every bundle copies `public/` to the temp folder | keep only what the video uses in `public/`; delete old bundles at the end |
 | Two languages rendered at once: one dies with SIGTERM | both bundle at the same time | one language, then the other, never in parallel |
 | Remotion writes a silent audio track | render without audio | when muxing: `-map 0:v:0 -map 1:a:0` |
+| The video is `yuvj420p` (full range, BT.601) instead of standard `yuv420p` | Remotion's default colour space | render with `--color-space=bt709`, which gives `yuv420p`, limited range, BT.709 |
 | `tsc` breaks on draft files | stray `.ts` files inside `out/` | name drafts `.txt` |
 
 ## Engine
@@ -52,6 +53,7 @@ Purpose: every row came from a real failure; read it when setting up a project a
 | Small, unreadable characters on a phone | camera far or lens too tight | `fov` 85-88°, camera at chest height and close, head at 45 % of the height |
 | Features shifted or deformed | look offset out of range | feature offset ≤ 0.2 D |
 | "Meaningless" gestures | a pose added just for variety | every pose comes from a row of the production sheet |
+| Eyes and mouth show through a prop or a speech bubble in front of the face | the face is a layer that floats 0.99 D from the head centre towards the camera, so it covers anything nearer to the head | keep the prop more than 0.99 D in front of the head centre, or route it around the head |
 | Extras reappear or collide | repeated paths | one pass per scene, ≤ 1.3 m/s, ≥ 0.3 m clearance |
 
 ## Process

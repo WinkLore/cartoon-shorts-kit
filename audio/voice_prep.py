@@ -78,7 +78,22 @@ def transcribe(y, lang, model_name, prompt):
     a16 = signal.resample_poly(y.astype(np.float32), 1, 3)  # 48 kHz -> 16 kHz
     model = WhisperModel(model_name, device="cpu", compute_type="int8")
     segs, _ = model.transcribe(a16, word_timestamps=True, initial_prompt=prompt or None, language=lang)
-    return [{"w": w.word.strip(), "a": round(w.start, 3), "b": round(w.end, 3)} for s in segs for w in s.words]
+    return space_words([{"w": w.word.strip(), "a": round(w.start, 3), "b": round(w.end, 3)} for s in segs for w in s.words])
+
+
+def space_words(words, gap=0.07):
+    """Whisper sometimes gives neighbouring words the same start, so one of them never shows as a caption.
+    Starts closer than `gap` seconds (2 frames at 30 fps) are spread: the earlier word moves back, or the later one
+    moves on when there is no room at the start of the take."""
+    for i in range(len(words) - 1, 0, -1):
+        words[i - 1]["a"] = round(max(0.0, min(words[i - 1]["a"], words[i]["a"] - gap)), 3)
+    for i in range(1, len(words)):
+        words[i]["a"] = round(max(words[i]["a"], words[i - 1]["a"] + gap), 3)
+    for i, w in enumerate(words):
+        w["b"] = round(max(w["b"], w["a"] + gap), 3)
+        if i + 1 < len(words):
+            w["b"] = min(w["b"], words[i + 1]["a"])
+    return words
 
 
 def main():
