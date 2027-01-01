@@ -9,9 +9,9 @@
     "fetch-assets": "node scripts/fetch_assets.mjs",
     "studio": "remotion studio examples/pirate_ship/index.ts",
     "still": "remotion still examples/pirate_ship/index.ts PirateShip out/test.png --frame=120 --scale=0.5 --gl=angle --timeout=120000",
-    "render:test": "remotion render examples/pirate_ship/index.ts PirateShip out/test.mp4 --scale=0.5 --gl=angle --concurrency=2 --timeout=120000",
-    "render:clean": "remotion render examples/pirate_ship/index.ts PirateShipNoCaptions out/clean.mp4 --scale=0.5 --gl=angle --concurrency=2 --timeout=120000",
-    "render": "remotion render examples/pirate_ship/index.ts PirateShip out/pirate_ship.mp4 --gl=angle --concurrency=2 --timeout=120000",
+    "render:test": "remotion render examples/pirate_ship/index.ts PirateShip out/test.mp4 --scale=0.5 --gl=angle --color-space=bt709 --concurrency=2 --timeout=120000",
+    "render:clean": "remotion render examples/pirate_ship/index.ts PirateShipNoCaptions out/clean.mp4 --scale=0.5 --gl=angle --color-space=bt709 --concurrency=2 --timeout=120000",
+    "render": "remotion render examples/pirate_ship/index.ts PirateShip out/pirate_ship.mp4 --gl=angle --color-space=bt709 --concurrency=2 --timeout=120000",
     "check": "esbuild examples/pirate_ship/checks.ts --bundle --platform=node --outfile=out/checks.cjs --log-level=error && node out/checks.cjs",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },

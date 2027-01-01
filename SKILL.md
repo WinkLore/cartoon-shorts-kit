@@ -119,7 +119,7 @@ Between stops, decide with the references and keep going.
 
 ### Step 8. Render, sound and delivery → `references/sound_and_subtitles.md`
 - First measure the cost: render 10 frames at 540x960, multiply, and tell the user the total before the full render.
-- `npx remotion render <entry> <Composition> out/<name>_en.mp4 --crf=16 --gl=angle --concurrency=2 --timeout=120000 > logs/render.log 2>&1`
+- `npx remotion render <entry> <Composition> out/<name>_en.mp4 --crf=16 --gl=angle --color-space=bt709 --concurrency=2 --timeout=120000 > logs/render.log 2>&1`
   (`--gl=angle` renders on the graphics card; without it the browser draws in software and a 3D scene can time out. On a
   computer without a graphics card use `--gl=swangle` and `--concurrency=1`.) Rendering in batches: start each batch 5 frames early and drop them (the first frames of each browser tab may come out with a different light).
 - Keep one render without subtitles: another language is a new subtitle track over the same frames, never a new render.

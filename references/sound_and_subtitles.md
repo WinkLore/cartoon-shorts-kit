@@ -33,6 +33,7 @@ Purpose: the numbers for the voice, the word clock, the mix, the word-by-word su
   python audio/sound.py --voice voice_en.wav --cues cues.json --sfx-lib my_sfx --music bed.mp3 --out mix_en.wav
   ```
 - Double-check the loudness: `ffmpeg -i mix_en.wav -af ebur128=peak=true -f null - 2>&1 | tail -12`.
+- AAC encoding raises the peaks (+0.6 and +1.0 dB on two mixes at 192k). To deliver at ≤ −1 dBTP, mix with `--ceiling -2.5` and measure the finished mp4.
 
 ## 4. Putting sound and picture together
 - Render without sound, then mux:
